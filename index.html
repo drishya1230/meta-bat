@@ -289,7 +289,12 @@ add(box(.17,.38,.13,mat('#20252c')),batPivot,0,-.35,-.45);
 ball=new THREE.Group();
 const leather=mat('#c92d35',.45);
 add(sphere(.17,leather),ball,0,0,0);
-const seam=add(new THREE.TorusGeometry(.115,.012,5,30),ball,0,0,0);
+const seamMesh = new THREE.Mesh(
+new
+THREE.TorusGeometry(.115,.012,5,30),
+mat('#f5d5c0')
+);
+ball.add(seamMesh);
 seam.rotation.set(.8,.2,.5);
 scene.add(ball);
 ball.visible=false;
