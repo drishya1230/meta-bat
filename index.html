@@ -3,137 +3,78 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>META BAT V5.0</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>META BAT V5.5</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  overflow: hidden;
-  background: #071b13;
-  color: white;
-  font-family: Arial, sans-serif;
-  touch-action: manipulation;
+*{box-sizing:border-box}
+html,body{
+ margin:0;width:100%;height:100%;overflow:hidden;
+ background:#06150e;color:white;
+ font-family:Arial,sans-serif;
 }
-
-#game {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
+#game{
+ position:fixed;inset:0;width:100%;height:100%;
+ display:block;
 }
-
-#ui {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 14px;
+#ui{
+ position:fixed;inset:0;pointer-events:none;
+ display:flex;flex-direction:column;
+ justify-content:space-between;padding:12px;
 }
-
-.panel {
-  background: rgba(5, 25, 17, .82);
-  border: 1px solid rgba(90,255,160,.4);
-  border-radius: 15px;
-  padding: 12px;
-  text-align: center;
-  pointer-events: auto;
-  backdrop-filter: blur(5px);
+.top{
+ display:flex;justify-content:space-between;
+ align-items:flex-start;gap:8px;
 }
-
-h1 {
-  font-size: 23px;
-  margin: 4px;
-  color: #65ff9d;
+.panel{
+ background:rgba(3,18,12,.78);
+ border:1px solid rgba(91,255,157,.45);
+ border-radius:13px;padding:10px 15px;
+ backdrop-filter:blur(7px);
+ pointer-events:auto;
 }
-
-button {
-  border: 0;
-  border-radius: 10px;
-  padding: 13px 17px;
-  margin: 4px;
-  background: #62ff9b;
-  color: #052015;
-  font-weight: bold;
-  font-size: 14px;
+h1{font-size:19px;color:#63ff9b;margin:2px}
+#message{font-size:17px;font-weight:bold;color:#ffe58b}
+#phase{font-size:12px;color:#d1e9da;margin-top:4px}
+button{
+ border:0;border-radius:9px;padding:11px 14px;
+ background:#63ff9b;color:#062216;
+ font-weight:bold;font-size:12px;margin:3px;
 }
-
-button:active { transform: scale(.97); }
-
-#stats {
-  display: flex;
-  justify-content: space-around;
-  gap: 4px;
-  font-size: 13px;
+#bottom{
+ display:flex;justify-content:space-between;
+ align-items:flex-end;gap:10px;
 }
-
-.stat strong {
-  display: block;
-  font-size: 23px;
-  color: #63ff9c;
-  margin-top: 4px;
+#stats{
+ display:flex;gap:26px;align-items:center;
 }
-
-#message {
-  color: #ffe18a;
-  font-size: 17px;
-  font-weight: bold;
-  min-height: 25px;
+.stat{font-size:11px;color:#d1e9da}
+.stat strong{
+ display:block;font-size:27px;
+ color:#63ff9b;margin-top:3px;
 }
-
-#bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+#speed strong{color:#ffe58b}
+#sensorStatus{font-size:11px;color:#c6e8d3}
+#controls{text-align:right}
+#sensitivity{width:95px}
+#overlay{
+ position:fixed;inset:0;z-index:10;
+ display:flex;align-items:center;justify-content:center;
+ background:rgba(0,0,0,.75);
 }
-
-#sensorStatus {
-  font-size: 12px;
-  color: #c4e5d2;
+#overlayBox{
+ width:90%;max-width:440px;
+ padding:25px;text-align:center;
+ background:#103321;border:2px solid #63ff9b;
+ border-radius:20px;
 }
-
-#instructions {
-  font-size: 12px;
-  color: #d2e7db;
-  line-height: 1.5;
-}
-
-#calibration {
-  width: 90%;
-  accent-color: #63ff9c;
-}
-
-#overlay {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: rgba(0,0,0,.55);
-  z-index: 5;
-}
-
-#overlayBox {
-  width: 88%;
-  max-width: 390px;
-  text-align: center;
-  padding: 25px;
-  border-radius: 20px;
-  background: #102e20;
-  border: 2px solid #63ff9c;
-}
-
-.hidden { display: none !important; }
-
-@media (max-height: 650px) {
-  #ui { padding: 7px; }
-  .panel { padding: 7px; }
-  h1 { font-size: 18px; }
+.hidden{display:none!important}
+@media(orientation:portrait){
+ #ui{padding:6px}
+ .panel{padding:7px}
+ #stats{gap:10px}
+ .stat strong{font-size:20px}
+ h1{font-size:15px}
 }
 </style>
 </head>
@@ -144,48 +85,47 @@ button:active { transform: scale(.97); }
 
 <div id="ui">
 
+ <div class="top">
   <div class="panel">
-    <h1>🏏 META BAT V5.0</h1>
-    <div id="stats">
-      <div class="stat">SCORE<strong id="score">0</strong></div>
-      <div class="stat">WICKETS<strong id="wickets">0/1</strong></div>
-      <div class="stat">OVERS<strong id="overs">0.0</strong></div>
-      <div class="stat">SPEED<strong id="speed">--</strong></div>
-    </div>
+   <h1>🏏 META BAT V5.5</h1>
+   <div id="phase">TV STADIUM EDITION</div>
   </div>
 
-  <div id="bottom">
-    <div class="panel">
-      <div id="message">Ready to play!</div>
-      <div id="sensorStatus">Motion sensor not activated</div>
-      <div id="instructions">
-        Wait for the ball to be released. Swing gently when it approaches the bat.
-      </div>
-    </div>
-
-    <div class="panel">
-      <button id="sensorBtn">ACTIVATE SENSORS</button>
-      <button id="startBtn">START MATCH</button>
-      <button id="calibrateBtn">CALIBRATE</button>
-      <br>
-      <label for="calibration">Swing sensitivity</label>
-      <br>
-      <input id="calibration" type="range"
-        min="60" max="220" value="105">
-      <div style="font-size:11px">Lower = more sensitive</div>
-    </div>
+  <div class="panel">
+   <div id="message">Ready to play!</div>
+   <div id="sensorStatus">Sensors not activated</div>
   </div>
+ </div>
+
+ <div id="bottom">
+  <div class="panel" id="stats">
+   <div class="stat">RUNS<strong id="score">0</strong></div>
+   <div class="stat">WICKETS<strong id="wickets">0/1</strong></div>
+   <div class="stat">OVERS<strong id="overs">0.0</strong></div>
+   <div class="stat" id="speed">BALL SPEED<strong id="speedValue">-- km/h</strong></div>
+  </div>
+
+  <div class="panel" id="controls">
+   <button id="sensorBtn">SENSORS</button>
+   <button id="startBtn">START MATCH</button>
+   <button id="fullBtn">FULL SCREEN</button>
+   <br>
+   <label style="font-size:10px">Sensitivity</label>
+   <input id="sensitivity" type="range"
+    min="60" max="220" value="105">
+  </div>
+ </div>
 
 </div>
 
 <div id="overlay">
-  <div id="overlayBox">
-    <h1>🏏 META BAT V5.0</h1>
-    <p>Hybrid 3D Cricket Experience</p>
-    <p>Mount your phone securely on the back of your bat.</p>
-    <p>Activate both motion sensors before playing.</p>
-    <button id="enterBtn">ENTER THE STADIUM</button>
-  </div>
+ <div id="overlayBox">
+  <h1>🏏 META BAT V5.5</h1>
+  <h3>THE STADIUM EXPERIENCE</h3>
+  <p>Designed for horizontal full-screen play and TV casting.</p>
+  <p>Secure your phone before testing motion controls.</p>
+  <button id="enterBtn">ENTER STADIUM</button>
+ </div>
 </div>
 
 <script type="module">
@@ -193,627 +133,609 @@ button:active { transform: scale(.97); }
 import * as THREE from
 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-// -------------------- BASIC SETUP --------------------
+// ==================== GAME SETUP ====================
 
-const canvas = document.getElementById('game');
+const canvas=document.getElementById("game");
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x8db6ce);
-scene.fog = new THREE.Fog(0x8db6ce, 30, 100);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x8ab9d0);
+scene.fog=new THREE.Fog(0x8ab9d0,45,115);
 
-const camera = new THREE.PerspectiveCamera(
-  65,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  150
+const camera=new THREE.PerspectiveCamera(
+ 67,innerWidth/innerHeight,.1,150
 );
 
-camera.position.set(0, 1.65, 8);
-camera.lookAt(0, 1.5, -15);
+camera.position.set(0,1.65,8);
+camera.lookAt(0,1.5,-15);
 
-const renderer = new THREE.WebGLRenderer({
-  canvas,
-  antialias: true
+const renderer=new THREE.WebGLRenderer({
+ canvas,antialias:true
 });
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x315b39, 2));
+scene.add(new THREE.HemisphereLight(0xffffff,0x335b39,2.1));
 
-const sun = new THREE.DirectionalLight(0xffffff, 2.2);
-sun.position.set(-12, 25, 10);
-sun.castShadow = true;
+const sun=new THREE.DirectionalLight(0xffffff,2.5);
+sun.position.set(-15,30,12);
+sun.castShadow=true;
 scene.add(sun);
-
-// -------------------- MATERIALS --------------------
-
-const mat = (color, roughness = 0.8) =>
-  new THREE.MeshStandardMaterial({color, roughness});
-
-const grassMat = mat(0x287c3b);
-const darkGrass = mat(0x1d6632);
-const pitchMat = mat(0xc4a46c);
-const whiteMat = mat(0xffffff);
-const redMat = mat(0xd52b32);
-const woodMat = mat(0xb67a3c);
-const blueMat = mat(0x174ba5);
-
-// -------------------- STADIUM --------------------
-
-function box(w,h,d,material,x,y,z) {
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(w,h,d), material
-  );
-  mesh.position.set(x,y,z);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  scene.add(mesh);
-  return mesh;
-}
-
-// Ground
-box(100,0.2,100,grassMat,0,-0.15,-20);
-
-// Grass stripes
-for(let i=0;i<12;i++) {
-  box(3,0.02,65,
-    i%2 ? grassMat : darkGrass,
-    -16+i*3,-0.035,-20);
-}
-
-// Pitch
-box(5,0.06,34,pitchMat,0,0,-9);
-
-// Pitch markings
-for(let z=-24;z<7;z+=1.2) {
-  box(5.05,0.012,0.035,whiteMat,0,0.04,z);
-}
-
-box(5.1,0.02,0.13,whiteMat,0,0.07,4);
-box(5.1,0.02,0.13,whiteMat,0,0.07,-22);
-
-// Stadium stands
-for(let side of [-1,1]) {
-  for(let i=0;i<8;i++) {
-    box(
-      5,1.1,75,
-      mat(i%2 ? 0x284a72 : 0x365b82),
-      side*(11+i*.7),
-      .3+i*.48,
-      -20
-    );
-  }
-}
-
-// Crowd-like seating dots
-for(let i=0;i<150;i++) {
-  const colors=[0xffd45e,0xe8e8e8,0x72aaff,0xf27878];
-  const m=mat(colors[i%colors.length]);
-  const dot=new THREE.Mesh(
-    new THREE.SphereGeometry(.09,6,6),m
-  );
-  dot.position.set(
-    (Math.random()<.5?-1:1)*(11+Math.random()*5),
-    1+Math.random()*3,
-    -48+Math.random()*55
-  );
-  scene.add(dot);
-}
-
-// Floodlights
-for(let side of [-1,1]) {
-  for(let z of [-45,-15,15]) {
-    box(.18,12,.18,whiteMat,side*20,6,z);
-    const light=new THREE.PointLight(0xffffff,35,30);
-    light.position.set(side*20,12,z);
-    scene.add(light);
-  }
-}
-
-// -------------------- WICKET --------------------
-
-const wicketGroup=new THREE.Group();
-wicketGroup.position.set(0,0,-22);
-scene.add(wicketGroup);
-
-for(let x of [-.35,0,.35]) {
-  const stump=new THREE.Mesh(
-    new THREE.CylinderGeometry(.055,.055,1.1,10),
-    whiteMat
-  );
-  stump.position.set(x,.55,0);
-  wicketGroup.add(stump);
-}
-
-const bail=box(.85,.07,.08,whiteMat,0,1.13,-22);
-
-// -------------------- BOWLER --------------------
-
-const bowler=new THREE.Group();
-
-function addBody(group,geometry,material,x,y,z) {
-  const m=new THREE.Mesh(geometry,material);
-  m.position.set(x,y,z);
-  m.castShadow=true;
-  group.add(m);
-  return m;
-}
-
-addBody(bowler,new THREE.CylinderGeometry(.28,.36,1,12),
-  blueMat,0,1.2,-21);
-
-addBody(bowler,new THREE.SphereGeometry(.23,12,12),
-  mat(0xc99570),0,1.95,-21);
-
-addBody(bowler,new THREE.BoxGeometry(.18,.8,.18),
-  mat(0x222222),-.2,.55,-21);
-
-addBody(bowler,new THREE.BoxGeometry(.18,.8,.18),
-  mat(0x222222),.2,.55,-21);
-
-scene.add(bowler);
-
-// -------------------- FIRST PERSON BAT --------------------
-
-const batGroup=new THREE.Group();
-camera.add(batGroup);
-scene.add(camera);
-
-batGroup.position.set(.55,-.58,-1.45);
-batGroup.rotation.z=-.18;
-
-// Handle
-const handle=new THREE.Mesh(
-  new THREE.CylinderGeometry(.055,.07,.65,12),
-  mat(0x343434)
-);
-handle.position.y=-.18;
-batGroup.add(handle);
-
-// Grip
-const grip=new THREE.Mesh(
-  new THREE.CylinderGeometry(.07,.07,.35,12),
-  mat(0x202020)
-);
-grip.position.y=.23;
-batGroup.add(grip);
-
-// Blade
-const blade=new THREE.Mesh(
-  new THREE.BoxGeometry(.24,1.05,.13),
-  woodMat
-);
-blade.position.y=.9;
-blade.rotation.z=.08;
-batGroup.add(blade);
-
-// Blade face
-const face=new THREE.Mesh(
-  new THREE.BoxGeometry(.19,.85,.015),
-  mat(0xe0b777)
-);
-face.position.set(0,.9,.075);
-batGroup.add(face);
-
-// Actual collision point on the blade
-const batContactLocal=new THREE.Vector3(0,1.0,0.06);
-
-// -------------------- CRICKET BALL --------------------
-
-const ball=new THREE.Mesh(
-  new THREE.SphereGeometry(.13,20,20),
-  redMat
-);
-scene.add(ball);
-
-const seam=new THREE.Mesh(
-  new THREE.TorusGeometry(.105,.009,6,32),
-  whiteMat
-);
-ball.add(seam);
-
-let ballActive=false;
-let ballZSpeed=0;
-let ballStartTime=0;
-let ballX=0;
-let ballY=1;
-let ballSwing=0;
-let ballBounce=0;
-let deliverySpeed=0;
-let deliveryName='';
-
-let score=0;
-let wickets=0;
-let balls=0;
-let matchStarted=false;
-let waitingForNext=false;
-let swingArmedUntil=0;
-let swingStrength=0;
-let lastSwingTime=0;
-let sensorActive=false;
 
 const clock=new THREE.Clock();
 
+function material(color,roughness=.8){
+ return new THREE.MeshStandardMaterial({color,roughness});
+}
+
+function addBox(parent,x,y,z,w,h,d,color){
+ const m=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),material(color)
+ );
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ parent.add(m);
+ return m;
+}
+
+// ==================== STADIUM ====================
+
+addBox(scene,0,-.2,-20,110,.3,110,0x28783a);
+
+// Alternating grass strips
+for(let i=0;i<18;i++){
+ addBox(scene,-34+i*4,-.035,-20,3.8,.02,100,
+  i%2?0x286d36:0x338343);
+}
+
+// Pitch
+addBox(scene,0,.015,-9,5.5,.08,35,0xc9a978);
+
+// Pitch side markings
+for(let x of [-2.4,2.4]){
+ addBox(scene,x,.07,-9,.06,.02,34,0xffffff);
+}
+
+// Crease markings
+for(let z of [-24,5]){
+ addBox(scene,0,.08,z,5.4,.025,.12,0xffffff);
+}
+
+// Stadium stands
+for(let side of [-1,1]){
+ for(let i=0;i<9;i++){
+  addBox(scene,side*(11+i*.75),.6+i*.48,-20,
+   1.3,1.1,85,
+   i%2?0x29476b:0x365b85);
+ }
+}
+
+// Crowd details
+const crowdColors=[0xffd15c,0xe8e8e8,0x64a5ff,0xf17a7a];
+
+for(let i=0;i<260;i++){
+ const side=Math.random()<.5?-1:1;
+ const dot=new THREE.Mesh(
+  new THREE.SphereGeometry(.09,6,6),
+  material(crowdColors[i%4])
+ );
+ dot.position.set(
+  side*(11+Math.random()*7),
+  1+Math.random()*4,
+  -52+Math.random()*62
+ );
+ scene.add(dot);
+}
+
+// Floodlights
+for(let side of [-1,1]){
+ for(let z of [-45,-15,15]){
+  addBox(scene,side*22,6,z,.25,12,.25,0xcccccc);
+  addBox(scene,side*22,12,z,4,.3,.5,0xffffff);
+  const light=new THREE.PointLight(0xffffff,30,35);
+  light.position.set(side*22,12,z);
+  scene.add(light);
+ }
+}
+
+// ==================== WICKET ====================
+
+const wicket=new THREE.Group();
+wicket.position.set(0,0,-24);
+scene.add(wicket);
+
+for(let x of [-.35,0,.35]){
+ addBox(wicket,x,.65,0,.09,1.3,.09,0xf5e7c2);
+}
+addBox(wicket,0,1.32,0,.85,.07,.1,0xffffff);
+
+// ==================== BOWLER ====================
+
+const bowler=new THREE.Group();
+scene.add(bowler);
+
+const skin=material(0xc9916d);
+const shirt=material(0xe44d42);
+const trousers=material(0x202b44);
+
+addBox(bowler,0,1.2,-22,.75,1.25,.4,0xe44d42);
+
+const head=new THREE.Mesh(
+ new THREE.SphereGeometry(.24,18,14),skin
+);
+head.position.set(0,2.05,-22);
+bowler.add(head);
+
+addBox(bowler,-.22,.4,-22,.22,.8,.22,0x202b44);
+addBox(bowler,.22,.4,-22,.22,.8,.22,0x202b44);
+
+// ==================== FIRST PERSON BAT ====================
+
+scene.add(camera);
+
+const bat=new THREE.Group();
+camera.add(bat);
+
+bat.position.set(.58,-.58,-1.5);
+bat.rotation.z=-.18;
+
+// Handle
+addBox(bat,0,-.1,0,.12,.55,.12,0x242424);
+
+// Grip
+addBox(bat,0,.2,0,.15,.25,.15,0x353535);
+
+// Blade
+addBox(bat,0,.85,0,.27,1.15,.15,0xa8753d);
+
+// Blade face
+addBox(bat,0,.85,.083,.23,.98,.015,0xd5ad72);
+
+// ==================== BALL ====================
+
+const ball=new THREE.Group();
+
+const ballBody=new THREE.Mesh(
+ new THREE.SphereGeometry(.15,32,24),
+ material(0xc91e2b,.38)
+);
+ball.add(ballBody);
+
+const seam=new THREE.Mesh(
+ new THREE.TorusGeometry(.115,.012,8,40),
+ material(0xffffff)
+);
+ball.add(seam);
+
+scene.add(ball);
+
+// Trail
+const trailGeometry=new THREE.BufferGeometry();
+const trailPoints=new Float32Array(30*3);
+trailGeometry.setAttribute(
+ "position",new THREE.BufferAttribute(trailPoints,3)
+);
+
+const trail=new THREE.Line(
+ trailGeometry,
+ new THREE.LineBasicMaterial({
+  color:0xffd2a0,transparent:true,opacity:.65
+ })
+);
+scene.add(trail);
+
+let trailPositions=[];
+
+// ==================== GAME VARIABLES ====================
+
+let score=0,wickets=0,balls=0;
+let playing=false;
+let ballActive=false;
+let phase="idle";
+let ballSpeed=0;
+let ballProgress=0;
+let deliveryType="";
+let ballX=0,ballSwing=0,ballBounce=0;
+let swingStrength=0;
+let swingArmedUntil=0;
+let lastSwingTime=0;
+let swingAnimation=0;
+let deliveryResolved=false;
+let nextDeliveryTimer=null;
+
+let sensorActive=false;
+let previousAccel=null;
+let gyroStrength=0;
+let accelStrength=0;
+
 const $=id=>document.getElementById(id);
 
-function updateStats() {
-  $('score').textContent=score;
-  $('wickets').textContent=wickets+'/1';
-  $('overs').textContent=
-    Math.floor(balls/6)+'.'+(balls%6);
-  $('speed').textContent=ballActive ?
-    deliverySpeed+' km/h':'--';
+function updateStats(){
+ $("score").textContent=score;
+ $("wickets").textContent=wickets+"/1";
+ $("overs").textContent=Math.floor(balls/6)+"."+(balls%6);
+ $("speedValue").textContent=
+  ballActive?ballSpeed+" km/h":"-- km/h";
 }
 
-// -------------------- SENSOR DETECTION --------------------
+// ==================== FULL SCREEN ====================
 
-let previousAccel=null;
-let sensorBaseline=0;
-let gyroStrength=0;
-let accelerationStrength=0;
+async function enterFullscreen(){
 
-function magnitude(x,y,z) {
-  return Math.sqrt(x*x+y*y+z*z);
-}
-
-async function activateSensors() {
-
-  try {
-    if(typeof DeviceMotionEvent==='undefined') {
-      throw new Error('Motion sensors unavailable');
-    }
-
-    if(typeof DeviceMotionEvent.requestPermission==='function') {
-      const permission=await DeviceMotionEvent.requestPermission();
-      if(permission!=='granted') {
-        throw new Error('Motion permission denied');
-      }
-    }
-
-    window.addEventListener('devicemotion',onMotion);
-    sensorActive=true;
-
-    $('sensorStatus').textContent='Both motion sensors active';
-    $('sensorBtn').textContent='SENSORS ACTIVE';
-    $('message').textContent='Sensors ready!';
-
-  } catch(error) {
-    $('message').textContent=error.message;
-    $('sensorStatus').textContent='Could not activate sensors';
+ try{
+  if(!document.fullscreenElement){
+   await document.documentElement.requestFullscreen();
   }
+
+  if(screen.orientation && screen.orientation.lock){
+   await screen.orientation.lock("landscape").catch(()=>{});
+  }
+
+  $("message").textContent="HORIZONTAL STADIUM MODE";
+ }catch(e){
+  $("message").textContent=
+   "Use your phone's auto-rotate setting for landscape.";
+ }
 }
 
-function onMotion(event) {
+$("fullBtn").addEventListener("click",enterFullscreen);
 
-  const r=event.rotationRate;
-  const a=event.accelerationIncludingGravity;
+$("enterBtn").addEventListener("click",async()=>{
+ $("overlay").classList.add("hidden");
+ await enterFullscreen();
+});
 
-  if(!r || !a) return;
+// ==================== SENSOR SYSTEM ====================
 
-  gyroStrength=magnitude(
-    r.alpha||0,
-    r.beta||0,
-    r.gamma||0
+async function activateSensors(){
+
+ try{
+  if(!window.DeviceMotionEvent){
+   throw new Error("Motion sensors unavailable");
+  }
+
+  if(typeof DeviceMotionEvent.requestPermission==="function"){
+   const p=await DeviceMotionEvent.requestPermission();
+   if(p!=="granted")throw new Error("Permission denied");
+  }
+
+  window.addEventListener("devicemotion",onMotion);
+
+  sensorActive=true;
+  $("sensorStatus").textContent="GYROSCOPE + ACCELEROMETER ACTIVE";
+  $("sensorBtn").textContent="ACTIVE";
+
+ }catch(e){
+  $("sensorStatus").textContent=e.message;
+ }
+}
+
+function onMotion(e){
+
+ const r=e.rotationRate;
+ const a=e.accelerationIncludingGravity;
+
+ if(!r||!a)return;
+
+ gyroStrength=Math.sqrt(
+  (r.alpha||0)**2+
+  (r.beta||0)**2+
+  (r.gamma||0)**2
+ );
+
+ let jerk=0;
+
+ const current={x:a.x||0,y:a.y||0,z:a.z||0};
+
+ if(previousAccel){
+  jerk=Math.sqrt(
+   (current.x-previousAccel.x)**2+
+   (current.y-previousAccel.y)**2+
+   (current.z-previousAccel.z)**2
   );
+ }
 
-  const ax=a.x||0;
-  const ay=a.y||0;
-  const az=a.z||0;
+ previousAccel=current;
+ accelStrength=jerk;
 
-  let jerk=0;
+ if(!playing||!ballActive||phase!=="flight")return;
 
-  if(previousAccel) {
-    jerk=magnitude(
-      ax-previousAccel.x,
-      ay-previousAccel.y,
-      az-previousAccel.z
-    );
-  }
+ // Only a fresh swing during the delivery can count.
+ const threshold=Number($("sensitivity").value);
 
-  previousAccel={x:ax,y:ay,z:az};
-  accelerationStrength=jerk;
+ if(gyroStrength>threshold && accelStrength>4.5 &&
+    Date.now()-lastSwingTime>550){
 
-  if(!matchStarted || !ballActive) return;
+  lastSwingTime=Date.now();
+  swingStrength=gyroStrength;
+  swingArmedUntil=Date.now()+650;
 
-  // Do not accept a swing before the ball is released
-  // or while it is still far from the batter.
-  if(ball.position.z < 2.0) return;
-
-  const threshold=Number($('calibration').value);
-
-  const gyroHit=gyroStrength>threshold;
-  const accelHit=accelerationStrength>6.0;
-
-  if((gyroHit || accelHit) &&
-     Date.now()-lastSwingTime>400) {
-
-    lastSwingTime=Date.now();
-
-    swingStrength=Math.max(
-      gyroStrength,
-      accelerationStrength*20
-    );
-
-    swingArmedUntil=Date.now()+550;
-
-    $('message').textContent='SWING DETECTED!';
-  }
+  startBatSwing();
+  $("message").textContent="SWING!";
+ }
 }
 
-// -------------------- DELIVERY --------------------
+// ==================== BAT ANIMATION ====================
 
-function releaseBall() {
-
-  if(!matchStarted || wickets>=1 || ballActive) return;
-
-  ballActive=true;
-  waitingForNext=false;
-
-  deliverySpeed=Math.floor(70+Math.random()*76);
-
-  // Convert simulated km/h to game movement speed
-  ballZSpeed=8+deliverySpeed*.065;
-
-  ballX=(Math.random()-.5)*1.8;
-  ballY=1.2+Math.random()*.7;
-
-  ballSwing=(Math.random()-.5)*1.6;
-  ballBounce=.4+Math.random()*.5;
-
-  const types=['Straight','Inswing','Outswing','Late swing'];
-  deliveryName=types[Math.floor(Math.random()*types.length)];
-
-  ball.position.set(ballX,ballY,-27);
-  ball.rotation.set(0,0,0);
-
-  swingArmedUntil=0;
-  swingStrength=0;
-
-  ballStartTime=performance.now();
-
-  $('message').textContent=
-    deliveryName+' delivery! '+deliverySpeed+' km/h';
-
-  updateStats();
+function startBatSwing(){
+ swingAnimation=0;
 }
 
-// -------------------- SHOT DETECTION --------------------
+function updateBat(dt){
 
-const batWorld=new THREE.Vector3();
+ if(swingAnimation<1.5){
+  swingAnimation+=dt*3.5;
 
-function hitBall() {
+  const t=Math.min(1,swingAnimation/1.5);
 
-  ballActive=false;
+  // Backswing, fast forward swing and follow-through
+  bat.rotation.z=
+   -.18-1.05*Math.sin(t*Math.PI);
 
-  const strength=Math.min(1,swingStrength/260);
-  const timing=Math.max(0,1-Math.abs(ball.position.z-5.9)/1.6);
+  bat.rotation.x=
+   .25*Math.sin(t*Math.PI);
 
-  const quality=timing*.7+strength*.3;
+ }else{
+  bat.rotation.z=THREE.MathUtils.lerp(
+   bat.rotation.z,-.18,dt*5
+  );
+  bat.rotation.x=THREE.MathUtils.lerp(
+   bat.rotation.x,0,dt*5
+  );
+ }
+}
 
-  let runs=0;
-  let shot='';
+// ==================== DELIVERY SYSTEM ====================
 
-  if(quality>.86 && strength>.65) {
-    runs=6;
-    shot='SIX!';
-  } else if(quality>.65) {
-    runs=4;
-    shot='FOUR!';
-  } else if(quality>.4) {
-    runs=2;
-    shot='GOOD SHOT!';
-  } else {
-    runs=1;
-    shot='DEFENSIVE SHOT!';
+function releaseBall(){
+
+ if(!playing||wickets>=1)return;
+
+ ballActive=true;
+ phase="flight";
+ deliveryResolved=false;
+
+ ballSpeed=Math.floor(75+Math.random()*75);
+
+ const types=["Straight","Inswing","Outswing","Late swing","Slower ball"];
+ deliveryType=types[Math.floor(Math.random()*types.length)];
+
+ ballX=(Math.random()-.5)*1.2;
+
+ ballSwing=
+  deliveryType==="Inswing"?-.9:
+  deliveryType==="Outswing"?.9:
+  deliveryType==="Late swing"?1.3:0;
+
+ ballBounce=.3+Math.random()*.45;
+
+ ballProgress=0;
+
+ ball.position.set(ballX,1.5,-28);
+ ball.rotation.set(0,0,0);
+
+ trailPositions=[];
+ swingArmedUntil=0;
+ swingStrength=0;
+
+ $("phase").textContent="BOWLER RELEASED THE BALL";
+ $("message").textContent=
+  deliveryType+" | "+ballSpeed+" km/h";
+
+ updateStats();
+}
+
+// ==================== BALL MOVEMENT ====================
+
+function updateBall(dt){
+
+ if(!ballActive)return;
+
+ ballProgress=Math.min(1,ballProgress+dt*(.19+ballSpeed/650));
+
+ const t=ballProgress;
+
+// Curved flight with delivery-specific movement
+ const curve=Math.sin(t*Math.PI);
+
+ const x=ballX+ballSwing*curve*(.25+t*.55);
+
+// Controlled bounce near the batter
+ const bounce=ballBounce*Math.sin(t*Math.PI*2);
+
+ const y=1.55+curve*.85-bounce*.25;
+
+// Smooth approach
+ const z=-28+t*35;
+
+ ball.position.set(x,y,z);
+
+ ball.rotation.x+=dt*10;
+ ball.rotation.y+=dt*7;
+
+// Seam movement
+ seam.rotation.z+=dt*5;
+
+// Ball trail
+ trailPositions.push(ball.position.clone());
+
+ if(trailPositions.length>10)trailPositions.shift();
+
+ const positions=trail.geometry.attributes.position.array;
+
+ for(let i=0;i<10;i++){
+  const p=trailPositions[i]||ball.position;
+  positions[i*3]=p.x;
+  positions[i*3+1]=p.y;
+  positions[i*3+2]=p.z;
+ }
+
+ trail.geometry.attributes.position.needsUpdate=true;
+ trail.geometry.setDrawRange(0,trailPositions.length);
+
+ // Batting area
+ if(Date.now()<swingArmedUntil &&
+    z>5.1 && z<7.4){
+
+  // Simplified 3D bat-ball contact region
+  const batTarget=new THREE.Vector3(.58,1.9,6.55);
+  const distance=ball.position.distanceTo(batTarget);
+
+  if(distance<1.15){
+   hitBall();
+   return;
   }
+ }
 
-  score+=runs;
-  balls++;
-
-  $('message').textContent=shot+'  +'+runs;
-  if(navigator.vibrate) navigator.vibrate([45,35,65]);
-
-  updateStats();
-
-  // Visual ball flight
-  ball.userData.fly=true;
-  ball.userData.flyTime=0;
-  ball.userData.flyPower=strength;
-  ball.userData.flyRuns=runs;
-
-  finishDelivery();
+ if(z>7.5){
+  missBall();
+ }
 }
 
-function missBall() {
+// ==================== SHOT RESULTS ====================
 
-  ballActive=false;
-  balls++;
+function hitBall(){
 
-  const wicketChance=Math.abs(ball.position.x)<.85;
+ if(deliveryResolved)return;
 
-  if(wicketChance && wickets===0) {
-    wickets=1;
-    $('message').textContent='BOWLED! WICKET!';
-    if(navigator.vibrate) navigator.vibrate([150,80,150]);
-    wicketGroup.rotation.x=.6;
-  } else {
-    $('message').textContent='MISSED! '+deliveryName;
-    if(navigator.vibrate) navigator.vibrate(40);
+ deliveryResolved=true;
+ ballActive=false;
+ phase="hit";
+
+ const timing=1-Math.min(
+  1,Math.abs(ball.position.z-6.2)/1.5
+ );
+
+ const power=Math.min(1,swingStrength/250);
+ const quality=timing*.7+power*.3;
+
+ let runs=quality>.87&&power>.65?6:
+          quality>.65?4:
+          quality>.4?2:1;
+
+ score+=runs;
+ balls++;
+
+ $("message").textContent=
+  runs===6?"SIX! MASSIVE SHOT!":
+  runs===4?"FOUR! BEAUTIFUL!":
+  runs+" RUNS!";
+
+ if(navigator.vibrate){
+  navigator.vibrate(runs===6?[100,50,180]:
+                    runs===4?[90,40,90]:60);
+ }
+
+ // Launch the ball away after contact
+ ball.userData.hit=true;
+ ball.userData.hitTime=0;
+ ball.userData.power=power;
+
+ updateStats();
+ nextBall();
+}
+
+function missBall(){
+
+ if(deliveryResolved)return;
+
+ deliveryResolved=true;
+ ballActive=false;
+ phase="miss";
+ balls++;
+
+ if(wickets===0&&Math.random()<.3){
+  wickets=1;
+  $("message").textContent="BOWLED! WICKET!";
+  if(navigator.vibrate)navigator.vibrate([150,60,150]);
+  playing=false;
+ }else{
+  $("message").textContent="MISSED THE BALL!";
+ }
+
+ updateStats();
+ nextBall();
+}
+
+function nextBall(){
+
+ if(wickets>=1||!playing)return;
+
+ clearTimeout(nextDeliveryTimer);
+
+ nextDeliveryTimer=setTimeout(()=>{
+  if(playing)releaseBall();
+ },1800);
+}
+
+// ==================== MAIN LOOP ====================
+
+function animate(){
+
+ requestAnimationFrame(animate);
+
+ const dt=Math.min(clock.getDelta(),.04);
+
+ updateBall(dt);
+ updateBat(dt);
+
+ if(ball.userData.hit){
+
+  ball.userData.hitTime+=dt;
+
+  ball.position.z+=dt*13;
+  ball.position.y+=dt*(2+ball.userData.power*6);
+
+  if(ball.userData.hitTime>1.7){
+   ball.userData.hit=false;
+   ball.position.set(0,-30,0);
   }
+ }
 
-  updateStats();
-  finishDelivery();
-}
-
-function finishDelivery() {
-
-  if(wickets>=1) {
-    matchStarted=false;
-    $('message').textContent='MATCH OVER — WICKET!';
-    return;
-  }
-
-  waitingForNext=true;
-
-  setTimeout(()=>{
-    if(matchStarted && waitingForNext) {
-      releaseBall();
-    }
-  },1800);
-}
-
-// -------------------- BAT ANIMATION --------------------
-
-let swingAnimation=0;
-
-function animateSwing() {
-  swingAnimation=1;
-  batGroup.rotation.z=-.18;
-}
-
-function updateBat(dt) {
-
-  if(swingAnimation>0) {
-    swingAnimation+=dt*7;
-
-    const t=Math.min(1,swingAnimation/2.5);
-
-    batGroup.rotation.z=
-      -.18-Math.sin(t*Math.PI)*1.05;
-
-    batGroup.rotation.x=
-      Math.sin(t*Math.PI)*.25;
-
-    if(swingAnimation>2.5) {
-      swingAnimation=0;
-      batGroup.rotation.set(0,0,-.18);
-    }
-  }
-}
-
-// -------------------- MAIN GAME LOOP --------------------
-
-function updateGame(dt) {
-
-  if(ballActive) {
-
-    ball.position.z+=ballZSpeed*dt;
-
-    const progress=(ball.position.z+27)/32;
-
-    ball.position.x=
-      ballX+ballSwing*Math.sin(progress*Math.PI);
-
-    ball.position.y=
-      ballY-ballBounce*Math.sin(progress*Math.PI*2);
-
-    ball.rotation.x+=dt*8;
-    ball.rotation.y+=dt*5;
-
-    // Swing only counts near the bat.
-    if(Date.now()<swingArmedUntil &&
-       ball.position.z>4.5 &&
-       ball.position.z<7.4) {
-
-      batGroup.updateWorldMatrix(true,false);
-
-      batGroup.localToWorld(batWorld.copy(batContactLocal));
-
-      const distance=batWorld.distanceTo(ball.position);
-
-      if(distance<.95) {
-        hitBall();
-      }
-    }
-
-    // Ball passes the batting area
-    if(ball.position.z>7.5) {
-      missBall();
-    }
-  }
-
-  // Animate the hit ball
-  if(ball.userData.fly) {
-    ball.userData.flyTime+=dt;
-
-    ball.position.z+=dt*13;
-    ball.position.y+=dt*(3+ball.userData.flyPower*5);
-    ball.position.x+=dt*(Math.random()-.5)*.5;
-
-    if(ball.userData.flyTime>1.7) {
-      ball.userData.fly=false;
-      ball.position.set(0,-20,-20);
-    }
-  }
-
-  // Bowler animation
-  bowler.rotation.z=
-    ballActive ? Math.sin(performance.now()*.008)*.12:0;
-
-  updateBat(dt);
-}
-
-// -------------------- CONTROLS --------------------
-
-$('sensorBtn').addEventListener('click',activateSensors);
-
-$('enterBtn').addEventListener('click',()=>{
-  $('overlay').classList.add('hidden');
-});
-
-$('startBtn').addEventListener('click',()=>{
-
-  score=0;
-  wickets=0;
-  balls=0;
-  ballActive=false;
-  waitingForNext=false;
-  matchStarted=true;
-  wicketGroup.rotation.set(0,0,0);
-
-  updateStats();
-
-  $('message').textContent='Bowler preparing...';
-
-  setTimeout(releaseBall,1800);
-});
-
-$('calibrateBtn').addEventListener('click',()=>{
-  previousAccel=null;
-  gyroStrength=0;
-  accelerationStrength=0;
-  $('message').textContent='Calibration reset. Keep phone still.';
-});
-
-// -------------------- RESIZE --------------------
-
-window.addEventListener('resize',()=>{
-
-  camera.aspect=window.innerWidth/window.innerHeight;
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(window.innerWidth,window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.7));
-
-});
-
-// -------------------- RENDER LOOP --------------------
-
-function animate() {
-
-  requestAnimationFrame(animate);
-
-  const dt=Math.min(clock.getDelta(),.05);
-
-  updateGame(dt);
-
-  renderer.render(scene,camera);
+ renderer.render(scene,camera);
 }
 
 animate();
+
+// ==================== MATCH CONTROLS ====================
+
+$("sensorBtn").addEventListener("click",activateSensors);
+
+$("startBtn").addEventListener("click",()=>{
+
+ clearTimeout(nextDeliveryTimer);
+
+ score=0;
+ wickets=0;
+ balls=0;
+
+ ballActive=false;
+ ball.userData.hit=false;
+ playing=true;
+
+ updateStats();
+
+ $("message").textContent="BOWLER PREPARING...";
+
+ setTimeout(()=>{
+  if(playing)releaseBall();
+ },1800);
+});
+
+// ==================== RESIZE ====================
+
+window.addEventListener("resize",()=>{
+
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+
+});
 
 updateStats();
 
