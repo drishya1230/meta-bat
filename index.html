@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Bat Motion Test</title>
+<style>
+body {
+  background:#10251c;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+}
+button {
+  background:#65ff9b;
+  padding:15px 25px;
+  border:0;
+  border-radius:10px;
+  font-weight:bold;
+}
+.panel {
+  background:#1b3829;
+  padding:20px;
+  border-radius:15px;
+  margin-top:20px;
+}
+#movement {
+  font-size:26px;
+  color:#65ff9b;
+}
+</style>
+</head>
+<body>
+
+<h1>🏏 META BAT V2.0</h1>
+<p>Phone-only motion controller</p>
+
+<button id="start">START SENSOR</button>
+
+<div class="panel">
+  <h3>Detected movement</h3>
+  <div id="movement">Waiting...</div>
+  <p id="data">Sensor not started</p>
+</div>
+
+<script>
+const movement = document.getElementById("movement");
+const data = document.getElementById("data");
+
+async function startSensors() {
+
+  try {
+
+    if (typeof DeviceMotionEvent === "undefined") {
+      throw new Error("Motion sensors unavailable");
+    }
+
+    if (typeof DeviceMotionEvent.requestPermission === "function") {
+      const permission =
+        await DeviceMotionEvent.requestPermission();
+
+      if (permission !== "granted") {
+        throw new Error("Permission denied");
+      }
+    }
+
+    window.addEventListener("devicemotion", event => {
+
+      const r = event.rotationRate;
+
+      if (!r) return;
+
+      const x = r.alpha || 0;
+      const y = r.beta || 0;
+      const z = r.gamma || 0;
+
+      data.textContent =
+        `Alpha: ${x.toFixed(1)} | ` +
+        `Beta: ${y.toFixed(1)} | ` +
+        `Gamma: ${z.toFixed(1)}`;
+
+      const peak = Math.max(
+        Math.abs(x),
+        Math.abs(y),
+        Math.abs(z)
+      );
+
+      if (peak < 80) {
+        movement.textContent = "READY";
+        return;
+      }
+
+      if (Math.abs(x) >= Math.abs(y) &&
+          Math.abs(x) >= Math.abs(z)) {
+        movement.textContent = "ROTATION";
+      } else if (Math.abs(y) >= Math.abs(z)) {
+        movement.textContent = "FORWARD / BACK";
+      } else {
+        movement.textContent = "SIDE MOVEMENT";
+      }
+
+    });
+
+    movement.textContent = "SENSOR ACTIVE";
+
+  } catch (error) {
+    movement.textContent = error.message;
+  }
+}
+
+document.getElementById("start")
+  .addEventListener("click", startSensors);
+</script>
+
+</body>
+</html>
